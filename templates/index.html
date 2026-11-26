@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Jogo da Forca</h1>
+<p class="subtitulo">Descubra a palavra antes que suas tentativas acabem!</p>
+
+{% if not iniciou %}
+    {% if session.get('erro_inicio') %}
+        <p class="mensagem erro">{{ session.pop('erro_inicio') }}</p>
+    {% endif %}
+    <form action="{{ url_for('iniciar') }}" method="POST">
+        <label for="palavra">Escolha a palavra secreta</label>
+        <input id="palavra" name="palavra" type="text" placeholder="Digite a palavra" required autocomplete="off">
+        <small>A palavra ficará visível enquanto você digita.</small>
+        <button class="botao" type="submit">Começar partida</button>
+    </form>
+{% else %}
+    <p class="mensagem {{ tipo_mensagem }}">{{ mensagem }}</p>
+
+    <div class="forca">
+        <svg viewBox="0 0 220 190" role="img" aria-label="Desenho da forca com {{ erros }} erros">
+            <line x1="20" y1="175" x2="125" y2="175" />
+            <line x1="48" y1="175" x2="48" y2="15" />
+            <line x1="48" y1="15" x2="145" y2="15" />
+            <line x1="145" y1="15" x2="145" y2="35" />
+            {% if erros >= 1 %}<circle cx="145" cy="52" r="17" />{% endif %}
+            {% if erros >= 2 %}<line x1="145" y1="69" x2="145" y2="120" />{% endif %}
+            {% if erros >= 3 %}<line x1="145" y1="82" x2="120" y2="103" />{% endif %}
+            {% if erros >= 4 %}<line x1="145" y1="82" x2="170" y2="103" />{% endif %}
+            {% if erros >= 5 %}<line x1="145" y1="120" x2="122" y2="150" />{% endif %}
+            {% if erros >= 6 %}<line x1="145" y1="120" x2="168" y2="150" />{% endif %}
+        </svg>
+    </div>
+
+    <div class="palavra">
+        {% for letra in palavra %}
+            {% if letra == ' ' %}
+                <span class="espaco"></span>
+            {% else %}
+                <span class="letra">{{ letra }}</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="info">
+        <p><strong>Tentativas restantes:</strong> {{ tentativas }} de {{ max_tentativas }}</p>
+        <p><strong>Letras erradas:</strong> {{ erradas | join(", ") if erradas else "Nenhuma" }}</p>
+    </div>
+
+    {% if resultado == None %}
+        <form action="{{ url_for('adivinhar') }}" method="POST">
+            <label for="letra">Digite uma letra</label>
+            <input id="letra" name="letra" type="text" maxlength="1" placeholder="Ex.: A" required autocomplete="off" autofocus>
+            <button class="botao" type="submit">Enviar letra</button>
+        </form>
+    {% endif %}
+{% endif %}
+
+<a class="botao secundario" href="{{ url_for('reiniciar') }}">Novo jogo</a>
+{% endblock %}

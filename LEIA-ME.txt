@@ -1,0 +1,22 @@
+JOGO DA FORCA - COMO EXECUTAR
+
+1. Instale o Flask:
+   pip install flask
+
+2. Abra o terminal na pasta do projeto.
+
+3. Execute:
+   python app.py
+
+4. Acesse no navegador:
+   http://127.0.0.1:5000
+
+ESTRUTURA:
+- app.py: lógica e rotas do jogo
+- templates/: páginas HTML
+- static/style.css: aparência do jogo
+
+OBSERVAÇÃO:
+Este projeto usa a versão em que o jogador escolhe a palavra secreta.
+O arquivo app_forca(2).py enviado era uma segunda versão, com palavras aleatórias.
+Use somente app.py para evitar conflito entre as duas versões.

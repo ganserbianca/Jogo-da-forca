@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Como jogar</h1>
+<ul class="regras">
+    <li>Uma pessoa escolhe a palavra secreta.</li>
+    <li>O jogador tenta descobrir a palavra digitando uma letra por vez.</li>
+    <li>Quando a letra não aparece na palavra, uma tentativa é perdida.</li>
+    <li>O jogador tem 6 tentativas para acertar.</li>
+    <li>Vence quem descobrir todas as letras antes de acabar as tentativas.</li>
+</ul>
+<a class="botao" href="{{ url_for('index') }}">Voltar ao jogo</a>
+{% endblock %}

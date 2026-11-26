@@ -1,0 +1,203 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #24364b;
+    background: linear-gradient(135deg, #e3f0ff, #f7faff);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    padding: 22px;
+}
+
+nav a {
+    color: #2563a6;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #153e69;
+}
+
+main {
+    width: min(92%, 580px);
+    margin: 30px auto;
+    padding: 36px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #183b6018;
+}
+
+h1 {
+    color: #2563a6;
+    text-align: center;
+    font-size: 32px;
+}
+
+.subtitulo,
+.mensagem {
+    margin: 14px 0 24px;
+    text-align: center;
+    line-height: 1.5;
+    color: #66788e;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #d5e5f5;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+input:focus {
+    outline: 2px solid #8bbbea;
+    border-color: #397fbd;
+}
+
+small {
+    color: #718096;
+}
+
+.botao {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #347fbd;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: #245f96;
+}
+
+.secundario {
+    margin-top: 12px;
+    background: #e5f1fc;
+    color: #2563a6;
+}
+
+.secundario:hover {
+    background: #cfe4f8;
+}
+
+.mensagem {
+    padding: 12px;
+    border-radius: 10px;
+    background: #edf5fd;
+}
+
+.mensagem.sucesso {
+    color: #187747;
+    background: #eaf8ef;
+    font-weight: bold;
+}
+
+.mensagem.erro {
+    color: #b52f48;
+    background: #fff0f2;
+    font-weight: bold;
+}
+
+.mensagem.aviso {
+    color: #2563a6;
+}
+
+.forca {
+    display: flex;
+    justify-content: center;
+    margin: 8px auto 18px;
+}
+
+.forca svg {
+    width: 220px;
+    max-width: 100%;
+    height: 190px;
+}
+
+.forca line,
+.forca circle {
+    fill: none;
+    stroke: #2563a6;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.palavra {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 24px 0;
+}
+
+.letra {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 46px;
+    border-bottom: 3px solid #347fbd;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.espaco {
+    width: 16px;
+}
+
+.info {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: #edf5fd;
+    line-height: 1.9;
+}
+
+.regras {
+    margin: 28px 0;
+    padding-left: 22px;
+    line-height: 2;
+}
+
+@media (max-width: 500px) {
+    main {
+        padding: 25px 20px;
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .letra {
+        min-width: 27px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
